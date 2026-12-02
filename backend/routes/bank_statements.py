@@ -38,6 +38,7 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 
 from auth import get_admin_user
+from routes.ai_settings import CLAUDE_MODEL
 from db import db
 from routes import bank_statement_parser
 
@@ -652,7 +653,8 @@ async def _classify_chunk(chunk_text: str, chunk_idx: int, total_chunks: int,
         + "\n\nReturn strict JSON per the system schema. No prose."
     )
     req = {
-        "model": "claude-sonnet-4-5-20250929",
+        "model": CLAUDE_MODEL,
+        "thinking": {"type": "between_tools"},
         "max_tokens": 8000,
         "system": _AI_SYSTEM,
         "messages": [{"role": "user", "content": user_msg}],

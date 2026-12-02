@@ -115,7 +115,7 @@ async def refresh_sales_training(
     """Admin/super_admin only. Rebuilds the training content from the
     current menu + saves it. Overwrites any previous version (only the
     latest is meaningful to staff)."""
-    from routes.ai_settings import get_active_ai_key, get_active_ai_provider
+    from routes.ai_settings import get_active_ai_key, get_active_ai_provider, CLAUDE_MODEL
     api_key = get_active_ai_key()
     if not api_key:
         raise HTTPException(
@@ -135,7 +135,8 @@ async def refresh_sales_training(
     )
 
     req = {
-        "model": "claude-sonnet-4-5-20250929",
+        "model": CLAUDE_MODEL,
+        "thinking": {"type": "between_tools"},
         "max_tokens": 3000,
         "system": _AI_SYSTEM,
         "messages": [{"role": "user", "content": user_text}],

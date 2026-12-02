@@ -990,7 +990,7 @@ async def ai_suggest_week(body: AISuggestBody, user: dict = Depends(get_admin_us
     # Reuse the active AI key/provider plumbing from the BI module so the
     # admin only ever has to configure one key. The call shape is identical
     # to bi.py's _generate_insights — Anthropic /v1/messages via httpx.
-    from routes.ai_settings import get_active_ai_key, get_active_ai_provider
+    from routes.ai_settings import get_active_ai_key, get_active_ai_provider, CLAUDE_MODEL
     api_key = get_active_ai_key()
     if not api_key:
         raise HTTPException(
@@ -1001,7 +1001,8 @@ async def ai_suggest_week(body: AISuggestBody, user: dict = Depends(get_admin_us
 
     import httpx
     req = {
-        "model": "claude-sonnet-4-5-20250929",
+        "model": CLAUDE_MODEL,
+        "thinking": {"type": "between_tools"},
         "max_tokens": 3000,
         "system": _AI_ROTA_SYSTEM,
         "messages": [{"role": "user", "content": user_text}],

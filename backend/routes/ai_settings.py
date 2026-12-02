@@ -23,6 +23,8 @@ router = APIRouter(prefix="/api/admin/ai-settings", tags=["ai-settings"])
 
 app_settings = db["app_settings"]
 KEY_NAME = "ai"
+# Sonnet 4.5 retired 2026-11-30; between_tools = no up-front thinking (fast, single-shot extraction).
+CLAUDE_MODEL = "claude-sonnet-5-5"
 
 
 class AiKeyBody(BaseModel):
@@ -113,7 +115,8 @@ async def test_ai_settings(body: TestKeyBody, user: dict = Depends(get_super_adm
         # anything extra.
         import httpx
         req = {
-            "model": "claude-sonnet-4-5-20250929",
+            "model": CLAUDE_MODEL,
+            "thinking": {"type": "between_tools"},
             "max_tokens": 16,
             "system": "Reply only with the word 'ok'.",
             "messages": [{"role": "user", "content": "ping"}],

@@ -182,7 +182,7 @@ async def _extract_invoice(pages: list) -> dict:
     """Send one or more invoice pages to Claude vision and return parsed dict.
     Each page is a tuple (bytes, media_type). Multiple pages are sent in a
     single Claude call so the model can merge line items across pages."""
-    from routes.ai_settings import get_active_ai_key, get_active_ai_provider
+    from routes.ai_settings import get_active_ai_key, get_active_ai_provider, CLAUDE_MODEL
     api_key = get_active_ai_key()
     if not api_key:
         raise HTTPException(
@@ -226,7 +226,8 @@ async def _extract_invoice(pages: list) -> dict:
     content.append({"type": "text", "text": instruction})
 
     req = {
-        "model": "claude-sonnet-4-5-20250929",
+        "model": CLAUDE_MODEL,
+        "thinking": {"type": "between_tools"},
         "max_tokens": 4000,
         "system": _AI_SYSTEM,
         "messages": [{"role": "user", "content": content}],
@@ -427,7 +428,7 @@ async def _detect_invoices(blob: bytes, media_type: str) -> list:
     detected invoices. Each element already normalised via `_normalise_draft`.
     Bubbles up HTTPException on failure paths so the UI can show a clean
     error message."""
-    from routes.ai_settings import get_active_ai_key, get_active_ai_provider
+    from routes.ai_settings import get_active_ai_key, get_active_ai_provider, CLAUDE_MODEL
     api_key = get_active_ai_key()
     if not api_key:
         raise HTTPException(
@@ -451,7 +452,8 @@ async def _detect_invoices(blob: bytes, media_type: str) -> list:
         }
 
     req = {
-        "model": "claude-sonnet-4-5-20250929",
+        "model": CLAUDE_MODEL,
+        "thinking": {"type": "between_tools"},
         "max_tokens": 8000,
         "system": _AI_SYSTEM_MULTI,
         "messages": [{"role": "user", "content": [

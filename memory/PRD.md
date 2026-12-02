@@ -9,6 +9,7 @@ Full-stack restaurant ops platform: Apple-inspired UX, multi-location, role-gate
 - **Staff** — execute routines on mobile
 
 ## 3. Recently completed
+- (Dec 2026) AI model upgrade: `claude-sonnet-4-5-20250929` was retired 2026-11-30, so every direct Anthropic call (invoices, bank statements, BI insights, shifts, sales training, AI key test) now uses `CLAUDE_MODEL = "claude-sonnet-5-5"` from `routes/ai_settings.py` with `thinking: {"type": "between_tools"}`. Sonnet 5.5 returns a 400 for temperature, top_p, top_k and forced tool_choice, so never send them.
 - (Jun 2026) **Petty Cash** tile under Intelligence → Operate (`/jkhive/petty-cash`, `routes/petty_cash.py`, collection `petty_cash`): staff log spends (amount, date, category, site, description, optional receipt photo) and see only their own; admins see/edit/delete all; filters by date presets/range, site, category; totals by category & site; soft delete. Tested (iteration_44).
 - Menu Recipes & Specs (`/jkhive/recipes`), Shift revenue Mon–Sun chart + daily hours footer, user↔staff linking, clock history staff names, Daily Sales outstanding fix
 - BI dashboard (labour, food cost, wastage); recipe→inventory auto-deduction; staff `hourly_rate`

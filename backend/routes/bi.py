@@ -433,7 +433,7 @@ async def _generate_insights(overview: dict) -> dict:
     We deliberately avoid any external SDK so the function works on any host
     (Railway, Vercel, bare VPS) without installing extra packages — httpx is
     already a FastAPI transitive dependency."""
-    from routes.ai_settings import get_active_ai_key, get_active_ai_provider
+    from routes.ai_settings import get_active_ai_key, get_active_ai_provider, CLAUDE_MODEL
     api_key = get_active_ai_key()
     if not api_key:
         raise HTTPException(
@@ -454,7 +454,8 @@ async def _generate_insights(overview: dict) -> dict:
     )
 
     req = {
-        "model": "claude-sonnet-4-5-20250929",
+        "model": CLAUDE_MODEL,
+        "thinking": {"type": "between_tools"},
         "max_tokens": 2048,
         "system": _AI_SYSTEM_PROMPT,
         "messages": [{"role": "user", "content": user_text}],
